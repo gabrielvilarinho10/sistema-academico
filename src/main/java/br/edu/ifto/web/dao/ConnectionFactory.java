@@ -11,7 +11,14 @@ public class ConnectionFactory {
         return valor == null || valor.isBlank() ? padrao : valor;
     }
 
-    public Connection getConnection() {
+    public Connection getConnection() throws SQLException {
+        try {
+            Class.forName("org.postgresql.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException(
+                "Drive JDBC do PostgreSQL não encontrado", e
+            );
+        }
         String host = env("DB_HOST", "localhost");
         String port = env("DB_PORT", "5432");
         String database = env("DB_NAME", "web1");
