@@ -39,7 +39,32 @@ nav { margin: 1rem 0; display: flex; gap: .8rem; flex-wrap: wrap; }
   cursor: pointer;
   display: inline-block;
 }
+.btn { text-align: center; }
+.btn:hover { text-decoration: none; opacity: .9; }
 .btn.secundario { background: var(--grafite); }
+
+/* Cabeçalho com menu de navegação */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+header h1 { margin: 0; font-size: 1.6rem; }
+header h1 a { color: white; }
+header h1 a:hover { text-decoration: none; }
+.menu { margin: 0; align-items: center; }
+.menu a:not(.btn) { color: white; }
+.menu .usuario { color: white; }
+
+/* Caixa de login centralizada */
+main.login {
+  max-width: 420px;
+  margin: 4rem auto;
+}
+main.login h2 { text-align: center; margin-top: 0; }
+main.login form { margin: 0 auto; }
 .btn.perigo { background: var(--vermelho); }
 .alerta {
   border-left: 5px solid var(--vermelho);

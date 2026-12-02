@@ -13,7 +13,10 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
 </head>
 <body>
-<header><h1>Sistema Acadêmico</h1></header>
+<header>
+    <h1><a href="${pageContext.request.contextPath}/">Sistema Acadêmico</a></h1>
+    <jsp:include page="/WEB-INF/views/menu.jsp" />
+</header>
 <main>
     <h2>Alunos cadastrados</h2>
     <nav>

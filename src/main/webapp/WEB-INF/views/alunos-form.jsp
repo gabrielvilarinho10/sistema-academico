@@ -14,7 +14,10 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
 </head>
 <body>
-<header><h1>Sistema Acadêmico</h1></header>
+<header>
+    <h1><a href="${pageContext.request.contextPath}/">Sistema Acadêmico</a></h1>
+    <jsp:include page="/WEB-INF/views/menu.jsp" />
+</header>
 <main>
     <h2><%= aluno.getId() == null ? "Novo aluno" : "Editar aluno" %></h2>
 
@@ -48,7 +51,7 @@
             <input id="curso" name="curso" value="<%= aluno.getCurso() == null ? "Informática" : aluno.getCurso() %>">
         </div>
         <button type="submit">Salvar</button>
-        <a href="${pageContext.request.contextPath}/alunos">Cancelar</a>
+        <a class="btn secundario" href="${pageContext.request.contextPath}/alunos">Cancelar e voltar à lista</a>
     </form>
 </main>
 </body>

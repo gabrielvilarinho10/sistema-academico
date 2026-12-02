@@ -7,9 +7,15 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
 </head>
 <body>
-<header><h1>Sistema Acadêmico</h1></header>
-<main>
+<header>
+    <h1><a href="${pageContext.request.contextPath}/">Sistema Acadêmico</a></h1>
+    <jsp:include page="/WEB-INF/views/menu.jsp" />
+</header>
+<main class="login">
     <h2>Login</h2>
+    <% if ("negado".equals(request.getParameter("acesso"))) { %>
+        <div class="alerta">Faça login para acessar o cadastro de alunos.</div>
+    <% } %>
     <% if (request.getAttribute("erro") != null) { %>
         <div class="alerta"><%= request.getAttribute("erro") %></div>
     <% } %>
@@ -23,6 +29,7 @@
             <input id="senha" name="senha" type="password" value="admin123">
         </div>
         <button type="submit">Entrar</button>
+        <a class="btn secundario" href="${pageContext.request.contextPath}/">Voltar ao início</a>
     </form>
 </main>
 </body>

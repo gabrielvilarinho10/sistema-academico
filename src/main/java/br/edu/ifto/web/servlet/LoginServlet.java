@@ -16,6 +16,13 @@ public class LoginServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        // Se já estiver logado, não precisa ver o formulário de novo.
+        HttpSession sessaoAtual = request.getSession(false);
+        if (sessaoAtual != null && sessaoAtual.getAttribute("usuarioLogado") != null
+                && request.getAttribute("erro") == null) {
+            response.sendRedirect(request.getContextPath() + "/alunos");
+            return;
+        }
         RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/views/login.jsp");
         dispatcher.forward(request, response);
     }
