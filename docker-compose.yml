@@ -1,7 +1,7 @@
 services:
   app:
     build: .
-    container_name: web1-app
+    container_name: sistema-academico-app
     ports:
       - "8080:8080"
     environment:
@@ -15,17 +15,20 @@ services:
         condition: service_healthy
 
   db:
-    image: postgres:16
-    container_name: web1-db
+    build:
+      context: ./src/main/resources/db
+      dockerfile_inline: |
+        FROM postgres:16
+        COPY init.sql /docker-entrypoint-initdb.d/init.sql
+    container_name: sistema-academico-db
     environment:
       POSTGRES_DB: web1
       POSTGRES_USER: aluno
       POSTGRES_PASSWORD: aluno123
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./src/main/resources/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U aluno -d web1"]
       interval: 5s
